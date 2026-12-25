@@ -32,6 +32,20 @@
           <a class="button" href="#setup">Set up Backpack Wi-Fi <span aria-hidden="true">↓</span></a>
           <a class="text-action" href="#demo">Try the demo</a>
         </div>
+        <dl class="overview">
+          <div>
+            <dt>Live</dt>
+            <dd>Battery, radio link, and altitude</dd>
+          </div>
+          <div>
+            <dt>Map</dt>
+            <dd>3D flight trail and Follow camera</dd>
+          </div>
+          <div>
+            <dt>Flights</dt>
+            <dd>Replay and export recordings</dd>
+          </div>
+        </dl>
       </div>
       <figure class="hero-visual">
         <a class="screen" href="./assets/fpvtrace-3d-follow.webp" aria-label="Open the full-size 3D Follow screenshot">
@@ -39,20 +53,6 @@
         </a>
         <figcaption>3D flight trail in Follow mode</figcaption>
       </figure>
-      <dl class="overview">
-        <div>
-          <dt>Live</dt>
-          <dd>Battery, radio link, and altitude</dd>
-        </div>
-        <div>
-          <dt>Map</dt>
-          <dd>3D flight trail and Follow camera</dd>
-        </div>
-        <div>
-          <dt>Flights</dt>
-          <dd>Replay and export recordings</dd>
-        </div>
-      </dl>
     </section>
 
     <section class="section" id="setup" aria-labelledby="setup-title">
@@ -112,6 +112,12 @@
       </figure>
       <div class="guide">
         <div>
+          <h3>Requirements</h3>
+          <p>Requires ExpressLRS 3.5.0 or later and TX Backpack firmware 1.5.6 or later.</p>
+          <p class="notice"><strong>iOS broadcast setup is pending verification.</strong> The current app configuration lacks the <a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy#Multicast-operations">entitlement required to receive UDP broadcasts</a>.</p>
+          <p class="guide-link"><a href="https://www.expresslrs.org/quick-start/transmitters/lua-howto/#backpack">ExpressLRS Backpack settings</a></p>
+        </div>
+        <div>
           <h3>On your radio and iPhone</h3>
           <ol class="steps">
             <li>On your radio, open the ExpressLRS Lua script and set <strong>Backpack → Telemetry → WiFi</strong>.</li>
@@ -120,16 +126,10 @@
             <li>Tap <strong>Listen for Backpack</strong>, allow Local Network access if prompted, and select the sender. Open <strong>Live</strong> and look for <strong>Receiving telemetry</strong>.</li>
           </ol>
         </div>
-        <div>
-          <h3>Requirements</h3>
-          <p>Requires ExpressLRS 3.5.0 or later and TX Backpack firmware 1.5.6 or later.</p>
-          <p class="notice"><strong>iOS broadcast setup is pending verification.</strong> The current app configuration lacks the <a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy#Multicast-operations">entitlement required to receive UDP broadcasts</a>.</p>
-          <p class="guide-link"><a href="https://www.expresslrs.org/quick-start/transmitters/lua-howto/#backpack">ExpressLRS Backpack settings</a></p>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="demo" aria-labelledby="demo-title">
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
       <div class="section-heading">
         <h2 id="demo-title">Try it without hardware</h2>
         <p>Tap <strong>Try Demo</strong> in Live to start a simulated flight on your iPhone. In the native build, open Map and choose <strong>Follow</strong> to watch the 3D trail. In Flights, tap <strong>Explore a sample flight</strong> to try replay and export.</p>

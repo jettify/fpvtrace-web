@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up FPVTrace on iPhone with ExpressLRS Backpack Wi-Fi. Explore live telemetry, flight charts, and the 3D map.">
+  <title>FPVTrace — iPhone telemetry setup and support</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./">FPVTrace</a>
+      <nav aria-label="Page sections">
+        <a href="#setup">Setup</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">FPV telemetry<br class="hero-break"> on your iPhone</h1>
+        <p class="intro">See your battery, radio link, and flight path as you fly. Record a flight and return to it later for replay or CSV and GPX export.</p>
+        <!-- Link this badge to the FPVTrace App Store product page before publishing. -->
+        <div class="app-store-badge">
+          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="144" height="48">
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#setup">Set up Backpack Wi-Fi <span aria-hidden="true">↓</span></a>
+          <a class="text-action" href="#demo">Try the demo</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <a class="screen" href="./assets/fpvtrace-3d-follow.webp" aria-label="Open the full-size 3D Follow screenshot">
+          <img src="./assets/fpvtrace-3d-follow.webp" srcset="./assets/fpvtrace-3d-follow-640.webp 640w, ./assets/fpvtrace-3d-follow.webp 1206w" sizes="280px" width="1206" height="2622" fetchpriority="high" alt="FPVTrace Demo in Follow mode, with a translucent 3D flight trail colored by altitude.">
+        </a>
+        <figcaption>3D flight trail in Follow mode</figcaption>
+      </figure>
+      <dl class="overview">
+        <div>
+          <dt>Live</dt>
+          <dd>Battery, radio link, and altitude</dd>
+        </div>
+        <div>
+          <dt>Map</dt>
+          <dd>3D flight trail and Follow camera</dd>
+        </div>
+        <div>
+          <dt>Flights</dt>
+          <dd>Replay and export recordings</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" id="setup" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <h2 id="setup-title">Connect over Backpack Wi-Fi</h2>
+        <p>FPVTrace receives CRSF telemetry directly from your ExpressLRS radio’s TX Backpack over local Wi-Fi. Use a native iOS build. <a href="https://github.com/jettify/fpvtrace#run-on-an-iphone">View app setup on GitHub</a>.</p>
+      </div>
+      <figure class="connection-diagram" aria-label="How telemetry reaches FPVTrace">
+        <div class="connection-flow" aria-hidden="true">
+          <div class="connection-device">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="17" y="5" width="30" height="54" rx="6"/>
+              <path d="M28 11h8M28 53h8M23 37l6-7 6 3 6-9"/>
+            </svg>
+            <strong>iPhone</strong>
+            <span>FPVTrace</span>
+          </div>
+          <div class="connection-link">
+            <svg viewBox="0 0 80 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M77 8H3m6-6L3 8l6 6"/>
+            </svg>
+            <strong>Wi-Fi</strong>
+            <span>CRSF over UDP</span>
+          </div>
+          <div class="connection-device">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 24V10l6-5M17 25v-6m30 6v-6"/>
+              <path d="M16 25h32a6 6 0 0 1 6 5l4 16a6 6 0 0 1-9 6l-9-6H24l-9 6a6 6 0 0 1-9-6l4-16a6 6 0 0 1 6-5Z"/>
+              <circle cx="21" cy="35" r="4"/>
+              <circle cx="43" cy="35" r="4"/>
+              <path d="M29 41h6"/>
+            </svg>
+            <strong>Transmitter</strong>
+            <span>ExpressLRS TX Backpack</span>
+          </div>
+          <div class="connection-link">
+            <svg viewBox="0 0 80 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h74M9 2 3 8l6 6M71 2l6 6-6 6"/>
+            </svg>
+            <strong>ExpressLRS</strong>
+            <span>RC + telemetry</span>
+          </div>
+          <div class="connection-device">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 15 11 11m23-11L38 26M15 49l11-11m23 11L38 38"/>
+              <rect x="25" y="25" width="14" height="14" rx="3"/>
+              <circle cx="13" cy="13" r="8"/>
+              <circle cx="51" cy="13" r="8"/>
+              <circle cx="13" cy="51" r="8"/>
+              <circle cx="51" cy="51" r="8"/>
+            </svg>
+            <strong>Drone</strong>
+            <span>ELRS receiver + flight controller</span>
+          </div>
+        </div>
+        <figcaption>The drone’s receiver and flight controller exchange CRSF over a serial connection. Telemetry returns to the transmitter over ExpressLRS, and the TX Backpack forwards it to FPVTrace over Wi-Fi.</figcaption>
+      </figure>
+      <div class="guide">
+        <div>
+          <h3>On your radio and iPhone</h3>
+          <ol class="steps">
+            <li>On your radio, open the ExpressLRS Lua script and set <strong>Backpack → Telemetry → WiFi</strong>.</li>
+            <li>Join the Backpack’s Wi-Fi from your iPhone, or connect the Backpack and iPhone to the same Wi-Fi network.</li>
+            <li>In FPVTrace, go to <strong>Settings → Connection</strong> and select <strong>Backpack Wi-Fi</strong>. Match the <strong>UDP port</strong> to the Backpack’s <strong>MAVLink Send Port</strong>, usually <code>14550</code>.</li>
+            <li>Tap <strong>Listen for Backpack</strong>, allow Local Network access if prompted, and select the sender. Open <strong>Live</strong> and look for <strong>Receiving telemetry</strong>.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Requirements</h3>
+          <p>Requires ExpressLRS 3.5.0 or later and TX Backpack firmware 1.5.6 or later.</p>
+          <p class="notice"><strong>iOS broadcast setup is pending verification.</strong> The current app configuration lacks the <a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy#Multicast-operations">entitlement required to receive UDP broadcasts</a>.</p>
+          <p class="guide-link"><a href="https://www.expresslrs.org/quick-start/transmitters/lua-howto/#backpack">ExpressLRS Backpack settings</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <h2 id="demo-title">Try it without hardware</h2>
+        <p>Tap <strong>Try Demo</strong> in Live to start a simulated flight on your iPhone. In the native build, open Map and choose <strong>Follow</strong> to watch the 3D trail. In Flights, tap <strong>Explore a sample flight</strong> to try replay and export.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <a class="screen" href="./assets/fpvtrace-live.webp" aria-label="Open the full-size Live screenshot">
+            <img src="./assets/fpvtrace-live.webp" width="1206" height="2622" loading="lazy" alt="Live battery voltage, current, radio link quality, and altitude readings.">
+          </a>
+          <figcaption>Live summary</figcaption>
+        </figure>
+        <figure>
+          <a class="screen" href="./assets/fpvtrace-radio-charts.webp" aria-label="Open the full-size Radio Charts screenshot">
+            <img src="./assets/fpvtrace-radio-charts.webp" width="1206" height="2622" loading="lazy" alt="A 30-second chart of signal strength and link quality with a selected sample.">
+          </a>
+          <figcaption>Radio charts</figcaption>
+        </figure>
+        <figure>
+          <a class="screen" href="./assets/fpvtrace-radar.webp" aria-label="Open the full-size Offline Radar screenshot">
+            <img src="./assets/fpvtrace-radar.webp" width="1206" height="2622" loading="lazy" alt="A radar plot showing the aircraft’s trail, direction, and distance from Home.">
+          </a>
+          <figcaption>Offline Radar</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section help" id="troubleshooting" aria-labelledby="help-title">
+      <div class="section-heading">
+        <h2 id="help-title">Troubleshooting</h2>
+      </div>
+      <div class="help-list">
+        <details>
+          <summary>No Backpack found</summary>
+          <p>Check that the radio receives aircraft telemetry, the Backpack is set to <strong>WiFi</strong>, and your iPhone is on the same network. Confirm the port matches and check <strong>iOS Settings → Privacy &amp; Security → Local Network</strong>. Stock Backpack UDP broadcasts also require an iOS build signed with the multicast entitlement.</p>
+        </details>
+        <details>
+          <summary>GPS missing</summary>
+          <p>Check that the aircraft has a GPS fix and sends GPS telemetry to the radio. You can still use battery and radio readings while GPS is unavailable. If the GPS feed works but the basemap tiles are unavailable, switch to <strong>Radar</strong> in Map.</p>
+        </details>
+      </div>
+      <div class="support">
+        <h3>Still need help?</h3>
+        <p>When reporting a connection issue, include the app and iOS versions, your radio model, TX Backpack firmware, the source you selected, and the status shown in FPVTrace.</p>
+        <a href="https://github.com/jettify/fpvtrace">FPVTrace on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span class="footer-brand">FPVTrace</span>
+    <a href="#main">Back to top</a>
+    <p class="trademarks">Apple, the Apple logo, and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  </footer>
+</body>
+</html>

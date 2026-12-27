@@ -60,54 +60,10 @@
         <h2 id="setup-title">Connect over Backpack Wi-Fi</h2>
         <p>FPVTrace receives CRSF telemetry directly from your ExpressLRS radio’s TX Backpack over local Wi-Fi. Use a native iOS build. <a href="https://github.com/jettify/fpvtrace#run-on-an-iphone">View app setup on GitHub</a>.</p>
       </div>
-      <figure class="connection-diagram" aria-label="How telemetry reaches FPVTrace">
-        <div class="connection-flow" aria-hidden="true">
-          <div class="connection-device">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="17" y="5" width="30" height="54" rx="6"/>
-              <path d="M28 11h8M28 53h8M23 37l6-7 6 3 6-9"/>
-            </svg>
-            <strong>iPhone</strong>
-            <span>FPVTrace</span>
-          </div>
-          <div class="connection-link">
-            <svg viewBox="0 0 80 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M77 8H3m6-6L3 8l6 6"/>
-            </svg>
-            <strong>Wi-Fi</strong>
-            <span>CRSF over UDP</span>
-          </div>
-          <div class="connection-device">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32 24V10l6-5M17 25v-6m30 6v-6"/>
-              <path d="M16 25h32a6 6 0 0 1 6 5l4 16a6 6 0 0 1-9 6l-9-6H24l-9 6a6 6 0 0 1-9-6l4-16a6 6 0 0 1 6-5Z"/>
-              <circle cx="21" cy="35" r="4"/>
-              <circle cx="43" cy="35" r="4"/>
-              <path d="M29 41h6"/>
-            </svg>
-            <strong>Transmitter</strong>
-            <span>ExpressLRS TX Backpack</span>
-          </div>
-          <div class="connection-link">
-            <svg viewBox="0 0 80 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8h74M9 2 3 8l6 6M71 2l6 6-6 6"/>
-            </svg>
-            <strong>ExpressLRS</strong>
-            <span>RC + telemetry</span>
-          </div>
-          <div class="connection-device">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 15 11 11m23-11L38 26M15 49l11-11m23 11L38 38"/>
-              <rect x="25" y="25" width="14" height="14" rx="3"/>
-              <circle cx="13" cy="13" r="8"/>
-              <circle cx="51" cy="13" r="8"/>
-              <circle cx="13" cy="51" r="8"/>
-              <circle cx="51" cy="51" r="8"/>
-            </svg>
-            <strong>Drone</strong>
-            <span>ELRS receiver + flight controller</span>
-          </div>
-        </div>
+      <figure class="connection-diagram">
+        <a href="./assets/fpvtrace-connection.png">
+          <img src="./assets/fpvtrace-connection.png" width="1920" height="650" loading="lazy" alt="Open the full-size diagram. The RadioMaster TX16S exchanges controls and telemetry with the FPV drone over ExpressLRS. Its ELRS Backpack forwards telemetry to FPVTrace on iPhone over Wi-Fi.">
+        </a>
         <figcaption>The drone’s receiver and flight controller exchange CRSF over a serial connection. Telemetry returns to the transmitter over ExpressLRS, and the TX Backpack forwards it to FPVTrace over Wi-Fi.</figcaption>
       </figure>
       <div class="guide">
@@ -120,7 +76,10 @@
         <div>
           <h3>On your radio and iPhone</h3>
           <ol class="steps">
-            <li>On your radio, open the ExpressLRS Lua script and set <strong>Backpack → Telemetry → WiFi</strong>.</li>
+            <li>
+              On your radio, open the ExpressLRS Lua script and set <strong>Backpack → Telemetry → WiFi</strong>.
+              <img class="backpack-screenshot" src="./assets/edgetx-backpack-wifi.png" width="480" height="272" loading="lazy" alt="EdgeTX ExpressLRS Backpack screen with the Telemetry setting highlighted and set to WiFi.">
+            </li>
             <li>Join the Backpack’s Wi-Fi from your iPhone, or connect the Backpack and iPhone to the same Wi-Fi network.</li>
             <li>In FPVTrace, go to <strong>Settings → Connection</strong> and select <strong>Backpack Wi-Fi</strong>. Match the <strong>UDP port</strong> to the Backpack’s <strong>MAVLink Send Port</strong>, usually <code>14550</code>.</li>
             <li>Tap <strong>Listen for Backpack</strong>, allow Local Network access if prompted, and select the sender. Open <strong>Live</strong> and look for <strong>Receiving telemetry</strong>.</li>
